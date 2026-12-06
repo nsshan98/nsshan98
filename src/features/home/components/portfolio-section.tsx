@@ -9,6 +9,7 @@ const categories = [
   "FRONTEND & WEB APPS",
   "DEVELOPER TOOLS",
   "FULL-STACK",
+  "ECOMMERCE",
   "PACKAGES",
 ];
 
@@ -95,6 +96,38 @@ const projects = [
     image: "/eshebabd.png",
     externalLink: "https://eshebabd.com",
     categories: ["FRONTEND & WEB APPS", "FULL-STACK"],
+  },
+  {
+    id: 7,
+    title: "P2C Bazar",
+    subTitle: "Multi-branch retail & online shopping platform.",
+    description:
+      "Full-stack e-commerce storefront connecting local retail branches with online shoppers, featuring nationwide delivery, click-and-collect pickup, and order tracking.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+    ],
+    image: "/p2cbazar.jpg",
+    externalLink: "https://p2cbazar.com",
+    categories: ["FRONTEND & WEB APPS", "FULL-STACK", "ECOMMERCE"],
+  },
+  {
+    id: 8,
+    title: "Alvyza",
+    subTitle: "Omnichannel online shopping & branch pickup platform.",
+    description:
+      "Modern retail e-commerce web application bridging online convenience with offline branch pickup, transparent order tracking, and fast nationwide delivery.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+    ],
+    image: "/alvyza.jpg",
+    externalLink: "https://alvyza.com",
+    categories: ["FRONTEND & WEB APPS", "FULL-STACK", "ECOMMERCE"],
   },
 ];
 
