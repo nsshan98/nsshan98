@@ -49,6 +49,22 @@ export function validateBlogPostMeta(meta: BlogPostMeta): void {
       `[Blog Validation] Article "${meta.title}" specifies featuredImage but missing featuredImageAlt.`
     );
   }
+
+  if (meta.language && meta.language !== "en" && meta.language !== "bn") {
+    throw new Error(
+      `[Blog Validation] Article "${meta.title}" has unsupported language "${meta.language}".`
+    );
+  }
+
+  if (meta.faqs) {
+    for (const faq of meta.faqs) {
+      if (!faq.question?.trim() || !faq.answer?.trim()) {
+        throw new Error(
+          `[Blog Validation] Article "${meta.title}" has an FAQ item missing question or answer.`
+        );
+      }
+    }
+  }
 }
 
 export function validateAllPosts(posts: BlogPostMeta[]): void {

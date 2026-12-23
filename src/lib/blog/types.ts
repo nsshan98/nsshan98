@@ -1,5 +1,12 @@
 import React from "react";
 
+export type BlogLanguage = "en" | "bn";
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPostMeta {
   title: string;
   slug: string;
@@ -11,6 +18,11 @@ export interface BlogPostMeta {
   authorAvatar?: string;
   category: string;
   tags: string[];
+  keywords?: string[];
+  language?: BlogLanguage;
+  translations?: Partial<Record<BlogLanguage, string>>;
+  schemaType?: "TechArticle" | "BlogPosting";
+  faqs?: BlogFaqItem[];
   featuredImage?: string;
   featuredImageAlt?: string;
   readingTime?: string;
@@ -33,4 +45,5 @@ export interface BlogSearchParams {
   q?: string;
   category?: string;
   tag?: string;
+  lang?: string;
 }

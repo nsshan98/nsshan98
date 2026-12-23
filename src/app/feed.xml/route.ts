@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/blog/posts";
 import { getAllCaseStudies } from "@/lib/case-studies/case-studies";
-import { SITE_URL, AUTHOR_DEFAULT } from "@/lib/blog/metadata";
+import { SITE_URL, AUTHOR_DEFAULT, getAbsolutePostUrl } from "@/lib/blog/metadata";
 
 function escapeXml(unsafe: string): string {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -27,16 +27,19 @@ export async function GET() {
   const caseStudies = getAllCaseStudies();
 
   const itemsXml = [
-    ...posts.map((post) => `
+    ...posts.map((post) => {
+      const postUrl = getAbsolutePostUrl(post);
+      return `
     <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${SITE_URL}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
+      <link>${postUrl}</link>
+      <guid isPermaLink="true">${postUrl}</guid>
       <description>${escapeXml(post.description)}</description>
       <pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate>
       <author>hello@bysakib.com (${escapeXml(post.author || AUTHOR_DEFAULT)})</author>
       <category>${escapeXml(post.category)}</category>
-    </item>`),
+    </item>`;
+    }),
     ...caseStudies.map((cs) => `
     <item>
       <title>${escapeXml(cs.title)}</title>

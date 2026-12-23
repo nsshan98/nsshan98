@@ -5,22 +5,29 @@ import Navbar from "@/components/shared/navbar";
 import Footer from "@/components/shared/footer";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, Search, Tag, Layers } from "lucide-react";
+import { Sparkles, Search, Tag, Layers, Languages } from "lucide-react";
 import { SITE_URL } from "@/lib/blog/metadata";
 
 export const metadata: Metadata = {
   title: "Technical Blog & Architecture",
   description:
-    "Technical articles on Next.js performance, frontend architecture, modern web development, and scalable backend systems.",
+    "Technical articles on Next.js performance, e-commerce engineering, frontend architecture, and scalable backend systems.",
   alternates: {
     canonical: `${SITE_URL}/blog`,
+    languages: {
+      en: `${SITE_URL}/blog`,
+      bn: `${SITE_URL}/bn/blog`,
+      "x-default": `${SITE_URL}/blog`,
+    },
   },
   openGraph: {
     title: "Technical Blog & Architecture | Nazmus Sakib",
     description:
-      "Technical articles on Next.js performance, frontend architecture, modern web development, and scalable backend systems.",
+      "Technical articles on Next.js performance, e-commerce engineering, frontend architecture, and scalable backend systems.",
     url: `${SITE_URL}/blog`,
     siteName: "Nazmus Sakib",
+    locale: "en_US",
+    alternateLocale: ["bn_BD"],
     type: "website",
     images: [
       {
@@ -45,6 +52,7 @@ interface BlogIndexPageProps {
     q?: string;
     category?: string;
     tag?: string;
+    lang?: string;
   }>;
 }
 
@@ -52,11 +60,19 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
   const resolvedParams = await searchParams;
   const selectedCategory = resolvedParams.category;
   const selectedTag = resolvedParams.tag;
+  const selectedLang = resolvedParams.lang;
   const searchQuery = resolvedParams.q?.toLowerCase().trim();
 
-  let posts = getAllPosts();
-  const categories = getAllCategories();
-  const tags = getAllTags();
+  const enCount = getAllPosts("en").length;
+  const bnCount = getAllPosts("bn").length;
+  const allCount = getAllPosts().length;
+
+  let posts =
+    selectedLang === "all"
+      ? getAllPosts()
+      : getAllPosts("en");
+  const categories = getAllCategories(selectedLang === "all" ? undefined : "en");
+  const tags = getAllTags(selectedLang === "all" ? undefined : "en");
 
   // Filter posts based on search params
   if (selectedCategory) {
@@ -107,6 +123,38 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
             Exploring database internals, high-performance web systems, frontend architecture, and practical engineering solutions.
           </p>
 
+          {/* Language Switcher Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <Link
+              href="/blog"
+              className={`inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-xl border transition-all font-semibold ${
+                selectedLang !== "all"
+                  ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50"
+                  : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+              }`}
+            >
+              <span>English ({enCount})</span>
+            </Link>
+            <Link
+              href="/bn/blog"
+              hrefLang="bn"
+              className="inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-xl border bg-slate-900/60 text-slate-300 border-slate-800 hover:border-cyan-500/40 hover:text-cyan-300 transition-all font-semibold font-bengali"
+            >
+              <Languages className="h-3.5 w-3.5 text-cyan-400" />
+              <span>বাংলা ব্লগ ({bnCount})</span>
+            </Link>
+            <Link
+              href="/blog?lang=all"
+              className={`inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-xl border transition-all font-semibold ${
+                selectedLang === "all"
+                  ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50"
+                  : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+              }`}
+            >
+              <span>All ({allCount})</span>
+            </Link>
+          </div>
+
           {/* Search Bar & Filters */}
           <div className="pt-4">
             <form action="/blog" method="GET" className="relative max-w-md mx-auto">
@@ -131,7 +179,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
                     : "bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200"
                 }`}
               >
-                All Articles ({getAllPosts().length})
+                All Articles ({selectedLang === "all" ? allCount : enCount})
               </span>
             </Link>
             {categories.map((cat) => (

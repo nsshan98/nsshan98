@@ -6,6 +6,7 @@ interface BreadcrumbsProps {
   category?: string;
   title: string;
   className?: string;
+  homeLabel?: string;
   rootName?: string;
   rootPath?: string;
 }
@@ -14,6 +15,7 @@ export default function Breadcrumbs({
   category,
   title,
   className,
+  homeLabel = "Home",
   rootName = "Blog",
   rootPath = "/blog",
 }: BreadcrumbsProps) {
@@ -26,7 +28,7 @@ export default function Breadcrumbs({
             className="flex items-center gap-1 hover:text-cyan-400 transition-colors"
           >
             <Home className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only">Home</span>
+            <span className="sr-only sm:not-sr-only">{homeLabel}</span>
           </Link>
         </li>
         <li className="flex items-center">

@@ -135,6 +135,9 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+  .font-bengali {
+    font-family: var(--font-bengali), var(--font-poppins), sans-serif;
+  }
 }
 
 @keyframes fade-in {

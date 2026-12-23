@@ -1,5 +1,6 @@
-import { BlogPostMeta } from "@/lib/blog/types";
-import { Calendar, Clock, User, Tag } from "lucide-react";
+import { BlogLanguage, BlogPostMeta } from "@/lib/blog/types";
+import { getBlogIndexPath, getPostLanguage, getPostPath } from "@/lib/blog/urls";
+import { Calendar, Clock, User, Tag, Languages } from "lucide-react";
 import BlogImage from "./BlogImage";
 import Breadcrumbs from "./Breadcrumbs";
 import Link from "next/link";
@@ -7,17 +8,25 @@ import { Badge } from "@/components/ui/badge";
 
 interface BlogHeaderProps {
   post: BlogPostMeta;
+  translatedPosts?: Partial<Record<BlogLanguage, BlogPostMeta>>;
 }
 
-export default function BlogHeader({ post }: BlogHeaderProps) {
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
+export default function BlogHeader({ post, translatedPosts }: BlogHeaderProps) {
+  const lang = getPostLanguage(post);
+  const isBn = lang === "bn";
+  const dateLocale = isBn ? "bn-BD" : "en-US";
+  const indexPath = getBlogIndexPath(lang);
+  const alternateLang: BlogLanguage = isBn ? "en" : "bn";
+  const alternatePost = translatedPosts?.[alternateLang];
+
+  const formattedDate = new Date(post.publishedAt).toLocaleDateString(dateLocale, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
   const formattedUpdateDate = post.updatedAt
-    ? new Date(post.updatedAt).toLocaleDateString("en-US", {
+    ? new Date(post.updatedAt).toLocaleDateString(dateLocale, {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -26,19 +35,38 @@ export default function BlogHeader({ post }: BlogHeaderProps) {
 
   return (
     <header className="mb-10 space-y-6">
-      <Breadcrumbs category={post.category} title={post.title} />
+      <Breadcrumbs
+        category={post.category}
+        title={post.title}
+        homeLabel={isBn ? "হোম" : "Home"}
+        rootName={isBn ? "বাংলা ব্লগ" : "Blog"}
+        rootPath={indexPath}
+      />
 
-      {/* Category & Featured tag */}
-      <div className="flex flex-wrap items-center gap-2 pt-2">
-        <Link href={`/blog?category=${encodeURIComponent(post.category)}`}>
-          <Badge className="bg-cyan-500/15 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            {post.category}
-          </Badge>
-        </Link>
-        {post.featured && (
-          <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-            Featured
-          </Badge>
+      {/* Category, Featured & Language Switcher Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={`${indexPath}?category=${encodeURIComponent(post.category)}`}>
+            <Badge className="bg-cyan-500/15 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              {post.category}
+            </Badge>
+          </Link>
+          {post.featured && (
+            <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              {isBn ? "বিশেষ পোস্ট" : "Featured"}
+            </Badge>
+          )}
+        </div>
+
+        {alternatePost && (
+          <Link
+            href={getPostPath(alternatePost)}
+            hrefLang={alternateLang}
+            className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-colors"
+          >
+            <Languages className="h-4 w-4 text-cyan-400" />
+            <span>{isBn ? "Read in English" : "বাংলায় পড়ুন"}</span>
+          </Link>
         )}
       </div>
 
@@ -74,7 +102,9 @@ export default function BlogHeader({ post }: BlogHeaderProps) {
             <Calendar className="h-4 w-4 text-cyan-400" />
             <time dateTime={post.publishedAt}>{formattedDate}</time>
             {formattedUpdateDate && (
-              <span className="text-slate-500 text-xs ml-1">(Updated {formattedUpdateDate})</span>
+              <span className="text-slate-500 text-xs ml-1">
+                ({isBn ? "আপডেট" : "Updated"} {formattedUpdateDate})
+              </span>
             )}
           </div>
           {post.readingTime && (
@@ -91,7 +121,7 @@ export default function BlogHeader({ post }: BlogHeaderProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Tag className="h-3.5 w-3.5 text-slate-500" />
           {post.tags.map((tag) => (
-            <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`}>
+            <Link key={tag} href={`${indexPath}?tag=${encodeURIComponent(tag)}`}>
               <span className="text-xs text-slate-400 hover:text-cyan-400 bg-slate-800/60 border border-slate-700/60 rounded-md px-2.5 py-1 transition-colors">
                 #{tag}
               </span>

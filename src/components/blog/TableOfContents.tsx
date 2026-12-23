@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { TableOfContentsItem } from "@/lib/blog/types";
+import { BlogLanguage, TableOfContentsItem } from "@/lib/blog/types";
 import { ListOrdered, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TableOfContentsProps {
   items: TableOfContentsItem[];
+  language?: BlogLanguage;
   className?: string;
 }
 
@@ -15,7 +16,11 @@ interface GroupedTOCItem {
   children: TableOfContentsItem[];
 }
 
-export default function TableOfContents({ items, className }: TableOfContentsProps) {
+export default function TableOfContents({
+  items,
+  language = "en",
+  className,
+}: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>("");
 
   // Group level 3 items under their preceding level 2 parent
@@ -108,10 +113,10 @@ export default function TableOfContents({ items, className }: TableOfContentsPro
       <div className="flex items-center justify-between border-b border-slate-800/80 pb-3 font-semibold text-slate-200 text-xs sm:text-sm">
         <div className="flex items-center gap-2">
           <ListOrdered className="h-4 w-4 text-cyan-400" />
-          <span>On this page</span>
+          <span>{language === "bn" ? "সূচিপত্র" : "On this page"}</span>
         </div>
         <span className="text-[10px] font-mono text-cyan-400/80 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">
-          Live Tracking
+          {language === "bn" ? "লাইভ" : "Live Tracking"}
         </span>
       </div>
 

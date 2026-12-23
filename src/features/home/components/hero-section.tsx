@@ -55,7 +55,7 @@ const HeroSection = () => {
       {/* Image positioned on the right side */}
       <div className="absolute top-0 right-0 bottom-0 w-full lg:w-[65%]">
         <Image
-          src="/me.jpeg"
+          src="/me.webp"
           alt="Nazmus Sakib"
           fill
           priority

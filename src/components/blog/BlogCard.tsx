@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BlogPostMeta } from "@/lib/blog/types";
-import { Calendar, Clock, ArrowUpRight } from "lucide-react";
+import { getPostLanguage, getPostPath } from "@/lib/blog/urls";
+import { Calendar, Clock, ArrowUpRight, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -12,17 +13,24 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ post, featured = false, className }: BlogCardProps) {
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const lang = getPostLanguage(post);
+  const postHref = getPostPath(post);
+  const formattedDate = new Date(post.publishedAt).toLocaleDateString(
+    lang === "bn" ? "bn-BD" : "en-US",
+    {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }
+  );
 
   return (
     <article
+      lang={lang}
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-500/10",
         featured ? "md:grid md:grid-cols-12 md:gap-6" : "",
+        lang === "bn" ? "font-bengali" : "",
         className
       )}
     >
@@ -54,10 +62,16 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
       >
         <div className="space-y-3">
           {/* Category & Date badge */}
-          <div className="flex items-center justify-between gap-2">
-            <Badge className="bg-cyan-500/15 text-cyan-300 border-cyan-500/30 text-xs px-2.5 py-0.5 font-medium uppercase tracking-wider">
-              {post.category}
-            </Badge>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5">
+              <Badge className="bg-cyan-500/15 text-cyan-300 border-cyan-500/30 text-xs px-2.5 py-0.5 font-medium uppercase tracking-wider">
+                {post.category}
+              </Badge>
+              <Badge className="bg-slate-800/80 text-slate-300 border-slate-700 text-[10px] px-2 py-0.5 font-semibold inline-flex items-center gap-1">
+                <Globe className="h-2.5 w-2.5 text-cyan-400" />
+                {lang === "bn" ? "বাংলা" : "EN"}
+              </Badge>
+            </div>
             <div className="flex items-center gap-3 text-xs text-slate-400 font-mono">
               <span className="flex items-center gap-1">
                 <Calendar className="h-3.5 w-3.5 text-slate-500" />
@@ -74,7 +88,7 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
 
           {/* Title */}
           <h3 className="text-xl font-bold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-2">
-            <Link href={`/blog/${post.slug}`} className="focus:outline-none">
+            <Link href={postHref} className="focus:outline-none">
               <span className="absolute inset-0 z-10" />
               {post.title}
             </Link>
@@ -96,7 +110,7 @@ export default function BlogCard({ post, featured = false, className }: BlogCard
             ))}
           </div>
           <span className="flex items-center gap-1 font-semibold text-cyan-400 group-hover:translate-x-1 transition-transform">
-            Read Article
+            {lang === "bn" ? "পড়ুন" : "Read Article"}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/blog/posts";
 import { getAllCaseStudies } from "@/lib/case-studies/case-studies";
-import { SITE_URL, TOOLIFY_URL, CLIPY_URL } from "@/lib/blog/metadata";
+import { SITE_URL, TOOLIFY_URL, CLIPY_URL, getAbsolutePostUrl } from "@/lib/blog/metadata";
+import { getPostLanguage } from "@/lib/blog/urls";
 
 export async function GET() {
   const posts = getAllPosts();
@@ -17,7 +18,10 @@ export async function GET() {
   const blogSection =
     posts.length > 0
       ? posts
-          .map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`)
+          .map(
+            (post) =>
+              `- [${getPostLanguage(post).toUpperCase()}] [${post.title}](${getAbsolutePostUrl(post)}): ${post.description}`
+          )
           .join("\n")
       : "In-depth technical writing focusing on system design, database internals, and performance.";
 
@@ -68,7 +72,8 @@ ${blogSection}
 - [Website](${SITE_URL})
 - [Contact Form](${SITE_URL}/#contact)
 - [Case Studies Hub](${SITE_URL}/case-studies)
-- [Blog Index](${SITE_URL}/blog)
+- [Blog Index (English)](${SITE_URL}/blog)
+- [Blog Index (Bangla)](${SITE_URL}/bn/blog)
 - [Tools Hub](${TOOLIFY_URL})
 `;
 

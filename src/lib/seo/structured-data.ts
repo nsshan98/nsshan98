@@ -6,7 +6,7 @@ export function generatePersonJsonLd() {
     "@type": "Person",
     name: AUTHOR_DEFAULT,
     url: SITE_URL,
-    image: `${SITE_URL}/me.jpeg`,
+    image: `${SITE_URL}/me.webp`,
     jobTitle: "Frontend-Focused Full-Stack Engineer",
     description:
       "Frontend-Focused Full-Stack Engineer specializing in Next.js, React, TypeScript, modern UI performance, and scalable Node.js / PostgreSQL backends.",
