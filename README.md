@@ -1,155 +1,37 @@
-# Hi there 👋 I'm Nazmus Sakib
+# Hi, I'm Nazmus Sakib 👋
 
-**Full-Stack TypeScript Developer** passionate about building **scalable SaaS products, developer tools, and production-ready web applications**.
+**Full-Stack & Mobile Engineer** building production **web apps, scalable APIs, and cross-platform mobile apps** with **Next.js, NestJS and React Native (Expo)**.
 
-I specialize in creating modern web applications with **Next.js**, **NestJS**, and **TypeScript**, focusing on clean architecture, end-to-end type safety, authentication, and an excellent developer experience.
+> 🔒 *Most of my commercial client work lives in private repositories under NDA. Explore live deployments and deep-dive architecture case studies at **[bysakib.com](https://bysakib.com/case-studies)**.*
 
 ---
 
-## 🚀 About Me
+## 🚀 Selected Production Work
 
-* 💻 Full-Stack Developer specializing in **TypeScript**
-* ⚡ Building modern SaaS platforms and developer tools
-* 🏗️ Strong focus on scalable architecture and maintainable code
-* 🔐 Experienced with authentication & authorization systems
-* 🌱 Always exploring better developer workflows and automation
-* 🤝 Open to freelance, collaborations, startups, and open-source contributions
+| Project | What it is | Stack | Link |
+| :--- | :--- | :--- | :--- |
+| **PDFGini** | End-to-end PDF editing & document management SaaS | Next.js 15, NestJS, Drizzle, BullMQ, Redis, R2 | [Case Study](https://bysakib.com/case-studies) |
+| **Bikroy+** | Full-stack POS, sales & real-time inventory platform | Next.js, TypeScript, Zod, Node.js | [Live](https://bikroyplus.com) |
+| **Alvyza / P2C Bazar** | Omnichannel e-commerce & branch pickup platforms | Next.js, React, REST APIs | [Alvyza](https://alvyza.com) · [P2C Bazar](https://p2cbazar.com) |
+| **eMistribd** | On-demand online service booking platform | React, Next.js, Full-Stack | [Live](https://emistribd.com) |
+| **create-my-next-starter** | Open-source CLI to scaffold production Next.js apps | TypeScript, Tailwind CSS, shadcn/ui | [GitHub](https://github.com/nsshan98/create-my-next-starter) · [npm](https://www.npmjs.com/package/create-my-next-starter) |
 
 ---
 
 ## 🛠 Tech Stack
 
-### Languages
-
-* TypeScript
-* JavaScript
-
-### Frontend
-
-* Next.js (App Router)
-* React
-* Tailwind CSS
-* shadcn/ui
-* Radix UI
-* Material UI
-* React Query
-* React Hook Form
-* Zod
-* Axios
-
-### Backend
-
-* Node.js
-* NestJS
-* Express
-* REST API
-
-### Databases & ORM
-
-* PostgreSQL
-* Drizzle ORM
-* Prisma
-* TypeORM
-
-### Authentication
-
-* NextAuth
-* Better Auth
-* JWT
-* Passport.js
-
-### Cloud & Storage
-
-* Vercel
-* Firebase
-* Cloudinary
-* AWS S3
-
-### Tooling
-
-* Git & GitHub
-* ESLint
-* Prettier
-* Jest
-* Supertest
-* Standard Version
+* **Web Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, Material UI, TanStack Query, Zod
+* **Mobile Apps:** React Native (Expo)
+* **Backend & APIs:** NestJS, Node.js, Express, REST APIs, BullMQ, Redis, Better Auth / NextAuth / JWT
+* **Database & Cloud:** PostgreSQL, Drizzle ORM, Prisma, MongoDB, Firebase, Cloudflare R2, AWS S3, Vercel
 
 ---
 
-# 🌟 Featured Projects
+## 🤝 Work With Me
 
-## 🚀 create-my-next-starter
+Available for **freelance projects, MVP builds, and remote contract roles** (Web + API + Mobile).
 
-A powerful CLI that scaffolds opinionated Next.js applications with support for modern tooling.
-
-### Highlights
-
-* Interactive CLI
-* Tailwind CSS
-* shadcn/ui
-* Material UI
-* TypeScript
-* Production-ready structure
-
-🔗 https://github.com/nsshan98/create-my-next-starter
-
----
-
-# 💡 What I Enjoy Building
-
-* SaaS Applications
-* POS & Inventory Systems
-* Authentication Platforms
-* Admin Dashboards
-* REST APIs
-* Developer CLIs
-* Internal Tools
-* AI-powered Applications
-* Automation Workflows
-
----
-
-# 📚 Development Philosophy
-
-I believe great software should be:
-
-* Simple
-* Scalable
-* Strongly typed
-* Well documented
-* Easy to maintain
-* Pleasant for developers to work with
-
-When building applications, I prioritize:
-
-* Clean Architecture
-* Reusable Components
-* End-to-End Type Safety
-* Secure Authentication
-* Performance
-* Accessibility
-* Developer Experience
-
----
-
-# 🤝 Open Source
-
-I enjoy building open-source tools that improve developer productivity.
-
-Contributions, feature requests, bug reports, and pull requests are always welcome.
-
----
-
-# 📫 Connect With Me
-
-📍 Location: **Jashore, Bangladesh**
-
-📧 Email: **[hello@bysakib.com](mailto:hello@bysakib.com)**
-
-🌐 Portfolio: **https://bysakib.com**
-
-💼 LinkedIn: **https://linkedin.com/in/nsshan98**
-
----
-
-⭐ If you find one of my projects useful, consider giving it a star—it helps support my work!
+* 🌐 **Portfolio & Case Studies:** [bysakib.com](https://bysakib.com)
+* 📧 **Email:** [hello@bysakib.com](mailto:hello@bysakib.com)
+* 💼 **LinkedIn:** [linkedin.com/in/nsshan98](https://www.linkedin.com/in/nsshan98)
+* 📍 **Location:** Bangladesh (Remote Worldwide)
