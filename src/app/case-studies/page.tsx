@@ -12,37 +12,9 @@ import { Badge } from "@/components/ui/badge";
 import { Sparkles, Search, Layers, Cpu } from "lucide-react";
 import { SITE_URL } from "@/lib/blog/metadata";
 
-export const metadata: Metadata = {
-  title: "Engineering Case Studies",
-  description:
-    "Case studies on frontend performance, client-side tools, backend architecture, and full-stack engineering.",
-  alternates: {
-    canonical: `${SITE_URL}/case-studies`,
-  },
-  openGraph: {
-    title: "Engineering Case Studies | Nazmus Sakib",
-    description:
-      "Case studies on frontend performance, client-side tools, backend architecture, and full-stack engineering.",
-    url: `${SITE_URL}/case-studies`,
-    siteName: "Nazmus Sakib",
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Technical Case Studies — Nazmus Sakib",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Engineering Case Studies | Nazmus Sakib",
-    description:
-      "Case studies on frontend performance, client-side tools, backend architecture, and full-stack engineering.",
-    images: [`${SITE_URL}/og-image.png`],
-  },
-};
+const BASE_TITLE = "Engineering Case Studies";
+const BASE_DESCRIPTION =
+  "Case studies on frontend performance, client-side tools, backend architecture, and full-stack engineering.";
 
 interface CaseStudiesIndexPageProps {
   searchParams: Promise<{
@@ -50,6 +22,45 @@ interface CaseStudiesIndexPageProps {
     industry?: string;
     tech?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: CaseStudiesIndexPageProps): Promise<Metadata> {
+  const resolvedParams = await searchParams;
+  const hasFilter = Boolean(
+    resolvedParams.q?.trim() || resolvedParams.industry || resolvedParams.tech
+  );
+
+  return {
+    title: BASE_TITLE,
+    description: BASE_DESCRIPTION,
+    ...(hasFilter ? { robots: { index: false, follow: true } } : {}),
+    alternates: {
+      canonical: `${SITE_URL}/case-studies`,
+    },
+    openGraph: {
+      title: "Engineering Case Studies | Nazmus Sakib",
+      description: BASE_DESCRIPTION,
+      url: `${SITE_URL}/case-studies`,
+      siteName: "Nazmus Sakib",
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "Technical Case Studies — Nazmus Sakib",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Engineering Case Studies | Nazmus Sakib",
+      description: BASE_DESCRIPTION,
+      images: [`${SITE_URL}/og-image.png`],
+    },
+  };
 }
 
 export default async function CaseStudiesIndexPage({ searchParams }: CaseStudiesIndexPageProps) {

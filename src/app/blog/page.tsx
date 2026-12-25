@@ -8,44 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Sparkles, Search, Tag, Layers, Languages } from "lucide-react";
 import { SITE_URL } from "@/lib/blog/metadata";
 
-export const metadata: Metadata = {
-  title: "Technical Blog & Architecture",
-  description:
-    "Technical articles on Next.js performance, e-commerce engineering, frontend architecture, and scalable backend systems.",
-  alternates: {
-    canonical: `${SITE_URL}/blog`,
-    languages: {
-      en: `${SITE_URL}/blog`,
-      bn: `${SITE_URL}/bn/blog`,
-      "x-default": `${SITE_URL}/blog`,
-    },
-  },
-  openGraph: {
-    title: "Technical Blog & Architecture | Nazmus Sakib",
-    description:
-      "Technical articles on Next.js performance, e-commerce engineering, frontend architecture, and scalable backend systems.",
-    url: `${SITE_URL}/blog`,
-    siteName: "Nazmus Sakib",
-    locale: "en_US",
-    alternateLocale: ["bn_BD"],
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Technical Blog — Nazmus Sakib",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Technical Blog | Nazmus Sakib",
-    description:
-      "Technical articles on Next.js performance, frontend architecture, modern web development, and scalable backend systems.",
-    images: [`${SITE_URL}/og-image.png`],
-  },
-};
+const BASE_TITLE = "Technical Blog & Architecture";
+const BASE_DESCRIPTION =
+  "Technical articles on Next.js performance, e-commerce engineering, frontend architecture, and scalable backend systems.";
 
 interface BlogIndexPageProps {
   searchParams: Promise<{
@@ -54,6 +19,56 @@ interface BlogIndexPageProps {
     tag?: string;
     lang?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: BlogIndexPageProps): Promise<Metadata> {
+  const resolvedParams = await searchParams;
+  const hasFilter = Boolean(
+    resolvedParams.q?.trim() ||
+      resolvedParams.category ||
+      resolvedParams.tag ||
+      resolvedParams.lang
+  );
+
+  return {
+    title: BASE_TITLE,
+    description: BASE_DESCRIPTION,
+    ...(hasFilter ? { robots: { index: false, follow: true } } : {}),
+    alternates: {
+      canonical: `${SITE_URL}/blog`,
+      languages: {
+        en: `${SITE_URL}/blog`,
+        bn: `${SITE_URL}/bn/blog`,
+        "x-default": `${SITE_URL}/blog`,
+      },
+    },
+    openGraph: {
+      title: "Technical Blog & Architecture | Nazmus Sakib",
+      description: BASE_DESCRIPTION,
+      url: `${SITE_URL}/blog`,
+      siteName: "Nazmus Sakib",
+      locale: "en_US",
+      alternateLocale: ["bn_BD"],
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "Technical Blog — Nazmus Sakib",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Technical Blog | Nazmus Sakib",
+      description:
+        "Technical articles on Next.js performance, frontend architecture, modern web development, and scalable backend systems.",
+      images: [`${SITE_URL}/og-image.png`],
+    },
+  };
 }
 
 export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps) {

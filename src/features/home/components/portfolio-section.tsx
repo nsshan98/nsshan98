@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink, Github } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const categories = [
@@ -34,6 +35,7 @@ const projects = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI"],
     image: "/pdfgini.png",
     externalLink: "http://pdfgini.com/",
+    caseStudyLink: "/case-studies/pdfgini",
     categories: ["DEVELOPER TOOLS", "FRONTEND & WEB APPS"],
   },
   {
@@ -230,9 +232,20 @@ export default function PortfolioSection() {
                 <p className="text-sm text-slate-400 mb-4 line-clamp-2 group-hover:text-white/90 transition-colors">
                   {project.description}
                 </p>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider group-hover:text-white/70 transition-colors">
-                  {project.categories.join(", ")}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider group-hover:text-white/70 transition-colors">
+                    {project.categories.join(", ")}
+                  </p>
+                  {"caseStudyLink" in project && project.caseStudyLink && (
+                    <Link
+                      href={project.caseStudyLink}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:underline group-hover:text-white shrink-0"
+                    >
+                      <span>Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           ))}

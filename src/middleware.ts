@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 const TOOL_ROUTES = ['/image-compressor', '/json-toolkit', '/readme-viewer'];
+const MAIN_SITE_ROUTES = ['/blog', '/bn', '/case-studies', '/privacy'];
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
@@ -19,6 +20,19 @@ export function middleware(request: NextRequest) {
       const cleanPath = url.pathname.replace(/^\/tools/, '') || '/';
       url.pathname = cleanPath;
       return NextResponse.redirect(url, 308);
+    }
+
+    // Redirect main-site routes (e.g., /blog, /case-studies, /privacy) back to the main domain
+    const isMainSiteRoute = MAIN_SITE_ROUTES.some(
+      (route) => url.pathname === route || url.pathname.startsWith(`${route}/`)
+    );
+    if (isMainSiteRoute) {
+      const mainHost = host.replace(/^toolify\./i, '');
+      const redirectUrl = new URL(
+        `${url.pathname}${url.search}`,
+        `${url.protocol}//${mainHost}`
+      );
+      return NextResponse.redirect(redirectUrl, 308);
     }
 
     // Rewrite toolify.domain.com/<path> internally to /tools/<path>

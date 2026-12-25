@@ -1,9 +1,29 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowUp, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { SITE_URL } from "@/lib/blog/metadata";
+import { useDomainContext } from "@/components/shared/domain-context";
 
 const Footer = () => {
+  const { isToolifySubdomain } = useDomainContext();
+  const [isSubdomain, setIsSubdomain] = useState<boolean>(isToolifySubdomain);
+  const [mainDomain, setMainDomain] = useState<string>(SITE_URL);
+
+  useEffect(() => {
+    const host = window.location.host;
+    const isSub =
+      host.startsWith("toolify.") || host.startsWith("toolify.localhost");
+    setIsSubdomain(isSub);
+    if (isSub) {
+      const rootHost = host.replace(/^toolify\./i, "");
+      setMainDomain(`${window.location.protocol}//${rootHost}`);
+    } else {
+      setMainDomain(`${window.location.protocol}//${host}`);
+    }
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -16,12 +36,21 @@ const Footer = () => {
           <div className="flex items-center gap-2 text-slate-400">
             <span>© {new Date().getFullYear()} Nazmus Sakib</span>
             <span className="text-slate-600">·</span>
-            <Link
-              href="/privacy"
-              className="text-slate-400 hover:text-cyan-400 transition-colors"
-            >
-              Privacy &amp; Terms
-            </Link>
+            {isSubdomain ? (
+              <a
+                href={`${mainDomain}/privacy`}
+                className="text-slate-400 hover:text-cyan-400 transition-colors"
+              >
+                Privacy &amp; Terms
+              </a>
+            ) : (
+              <Link
+                href="/privacy"
+                className="text-slate-400 hover:text-cyan-400 transition-colors"
+              >
+                Privacy &amp; Terms
+              </Link>
+            )}
           </div>
 
           {/* Center: Status indicator */}

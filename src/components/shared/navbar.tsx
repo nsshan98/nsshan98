@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { SITE_URL, TOOLIFY_URL } from "@/lib/blog/metadata";
+import { useDomainContext } from "@/components/shared/domain-context";
 
 const menuItems = [
   { label: "Home", href: "/#home" },
@@ -19,11 +20,12 @@ const menuItems = [
 ];
 
 export default function Navbar() {
+  const { isToolifySubdomain } = useDomainContext();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mainDomain, setMainDomain] = useState<string>(SITE_URL);
   const [toolifyDomain, setToolifyDomain] = useState<string>(TOOLIFY_URL);
-  const [isSubdomain, setIsSubdomain] = useState<boolean>(false);
+  const [isSubdomain, setIsSubdomain] = useState<boolean>(isToolifySubdomain);
 
   useEffect(() => {
     let ticking = false;

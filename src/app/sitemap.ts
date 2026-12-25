@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-11-13"),
     },
     {
-      url: `${SITE_URL}/tools`,
+      url: TOOLIFY_URL,
       lastModified: latestPostDate,
     },
     {

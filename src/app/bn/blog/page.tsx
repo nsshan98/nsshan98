@@ -8,44 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { Sparkles, Search, Tag, Layers, Languages } from "lucide-react";
 import { SITE_URL } from "@/lib/blog/metadata";
 
-export const metadata: Metadata = {
-  title: "বাংলা টেকনিক্যাল ব্লগ ও ই-কমার্স গাইড",
-  description:
-    "ই-কমার্স ওয়েবসাইট তৈরি, খরচ, কাস্টম Next.js ও NestJS আর্কিটেকচার, POS এবং স্কেলেবল সফটওয়্যার ডেভেলপমেন্ট নিয়ে বিস্তারিত বাংলা গাইড।",
-  alternates: {
-    canonical: `${SITE_URL}/bn/blog`,
-    languages: {
-      en: `${SITE_URL}/blog`,
-      bn: `${SITE_URL}/bn/blog`,
-      "x-default": `${SITE_URL}/blog`,
-    },
-  },
-  openGraph: {
-    title: "বাংলা টেকনিক্যাল ব্লগ ও ই-কমার্স গাইড | Nazmus Sakib",
-    description:
-      "ই-কমার্স ওয়েবসাইট তৈরি, খরচ, কাস্টম Next.js ও NestJS আর্কিটেকচার, POS এবং স্কেলেবল সফটওয়্যার ডেভেলপমেন্ট নিয়ে বিস্তারিত বাংলা গাইড।",
-    url: `${SITE_URL}/bn/blog`,
-    siteName: "Nazmus Sakib",
-    locale: "bn_BD",
-    alternateLocale: ["en_US"],
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "বাংলা টেকনিক্যাল ব্লগ — Nazmus Sakib",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "বাংলা টেকনিক্যাল ব্লগ | Nazmus Sakib",
-    description:
-      "ই-কমার্স ওয়েবসাইট তৈরি, খরচ ও আধুনিক ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট নিয়ে বাংলা ব্লগ।",
-    images: [`${SITE_URL}/og-image.png`],
-  },
-};
+const BASE_TITLE = "বাংলা টেকনিক্যাল ব্লগ ও ই-কমার্স গাইড";
+const BASE_DESCRIPTION =
+  "ই-কমার্স ওয়েবসাইট তৈরি, খরচ, কাস্টম Next.js ও NestJS আর্কিটেকচার, POS এবং স্কেলেবল সফটওয়্যার ডেভেলপমেন্ট নিয়ে বিস্তারিত বাংলা গাইড।";
 
 interface BanglaBlogIndexPageProps {
   searchParams: Promise<{
@@ -53,6 +18,53 @@ interface BanglaBlogIndexPageProps {
     category?: string;
     tag?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: BanglaBlogIndexPageProps): Promise<Metadata> {
+  const resolvedParams = await searchParams;
+  const hasFilter = Boolean(
+    resolvedParams.q?.trim() || resolvedParams.category || resolvedParams.tag
+  );
+
+  return {
+    title: BASE_TITLE,
+    description: BASE_DESCRIPTION,
+    ...(hasFilter ? { robots: { index: false, follow: true } } : {}),
+    alternates: {
+      canonical: `${SITE_URL}/bn/blog`,
+      languages: {
+        en: `${SITE_URL}/blog`,
+        bn: `${SITE_URL}/bn/blog`,
+        "x-default": `${SITE_URL}/blog`,
+      },
+    },
+    openGraph: {
+      title: "বাংলা টেকনিক্যাল ব্লগ ও ই-কমার্স গাইড | Nazmus Sakib",
+      description: BASE_DESCRIPTION,
+      url: `${SITE_URL}/bn/blog`,
+      siteName: "Nazmus Sakib",
+      locale: "bn_BD",
+      alternateLocale: ["en_US"],
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "বাংলা টেকনিক্যাল ব্লগ — Nazmus Sakib",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "বাংলা টেকনিক্যাল ব্লগ | Nazmus Sakib",
+      description:
+        "ই-কমার্স ওয়েবসাইট তৈরি, খরচ ও আধুনিক ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট নিয়ে বাংলা ব্লগ।",
+      images: [`${SITE_URL}/og-image.png`],
+    },
+  };
 }
 
 export default async function BanglaBlogIndexPage({
