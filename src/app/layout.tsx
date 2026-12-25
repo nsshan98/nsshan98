@@ -16,7 +16,11 @@ const notoSansBengali = Noto_Sans_Bengali({
 });
 import { SITE_URL, AUTHOR_DEFAULT } from "@/lib/blog/metadata";
 import GoogleAnalytics from "@/components/shared/google-analytics";
-import { generatePersonJsonLd, generateWebSiteJsonLd } from "@/lib/seo/structured-data";
+import {
+  generatePersonJsonLd,
+  generateWebSiteJsonLd,
+  generateProfessionalServiceJsonLd,
+} from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -104,6 +108,7 @@ export default function RootLayout({
 }>) {
   const personJsonLd = generatePersonJsonLd();
   const websiteJsonLd = generateWebSiteJsonLd();
+  const professionalServiceJsonLd = generateProfessionalServiceJsonLd();
 
   return (
     <html lang="en" className={`${poppins.variable} ${notoSansBengali.variable}`} suppressHydrationWarning>
@@ -115,6 +120,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceJsonLd) }}
         />
       </head>
       <body className={`${poppins.className} antialiased`} suppressHydrationWarning>

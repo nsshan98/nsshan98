@@ -80,10 +80,10 @@ const Footer = () => {
               <Linkedin className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://twitter.com/nsshan98"
+              href="https://x.com/nsshan98"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Twitter Profile"
+              aria-label="X (Twitter) Profile"
               className="h-8 w-8 rounded-lg border border-slate-800 bg-slate-900/60 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors"
             >
               <Twitter className="h-3.5 w-3.5" />

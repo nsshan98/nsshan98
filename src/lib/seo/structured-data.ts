@@ -14,7 +14,7 @@ export function generatePersonJsonLd() {
     sameAs: [
       "https://github.com/nsshan98",
       "https://linkedin.com/in/nsshan98",
-      "https://twitter.com/nsshan98",
+      "https://x.com/nsshan98",
     ],
     knowsAbout: [
       "Frontend Architecture",
@@ -28,10 +28,115 @@ export function generatePersonJsonLd() {
       "Backend Architecture",
       "Node.js",
       "PostgreSQL",
+      "E-Commerce Architecture",
+      "POS & Inventory Systems",
       "REST APIs",
       "System Design",
       "Docker & Coolify",
     ],
+  };
+}
+
+export function generateProfessionalServiceJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#business`,
+    name: AUTHOR_DEFAULT,
+    url: SITE_URL,
+    image: `${SITE_URL}/me.webp`,
+    logo: `${SITE_URL}/me.webp`,
+    description:
+      "Full-Stack TypeScript & Web Developer helping businesses in Bangladesh and globally build fast, conversion-focused custom e-commerce storefronts, full-stack web applications, and unified POS & inventory systems using Next.js, NestJS, and PostgreSQL.",
+    email: "hello@bysakib.com",
+    telephone: "+8801923248529",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Jashore",
+      addressCountry: "BD",
+    },
+    areaServed: [
+      { "@type": "City", name: "Jashore" },
+      { "@type": "City", name: "Dhaka" },
+      { "@type": "City", name: "Khulna" },
+      { "@type": "Country", name: "Bangladesh" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "10:00",
+        closes: "22:00",
+      },
+    ],
+    sameAs: [
+      "https://github.com/nsshan98",
+      "https://linkedin.com/in/nsshan98",
+      "https://x.com/nsshan98",
+      "https://wa.me/8801923248529",
+    ],
+    founder: {
+      "@type": "Person",
+      name: AUTHOR_DEFAULT,
+      url: SITE_URL,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Web & E-Commerce Development Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "E-commerce Website Development",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom Next.js & POS Systems",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Headless & Custom E-Commerce Storefronts",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Payment Gateway & Courier Integration",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Full-Stack Web Application Development",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Technical SEO & Performance Optimization",
+          },
+        },
+      ],
+    },
   };
 }
 
